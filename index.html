@@ -12,7 +12,8 @@
 
         :root {
             --gold: #D4AF37;
-            --dark: #080808;
+            --light-gold: #fcf6ba;
+            --dark: #050505;
             --glass: rgba(255, 255, 255, 0.03);
         }
 
@@ -22,89 +23,92 @@
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
             scroll-behavior: smooth;
+            cursor: default;
         }
 
-        /* Dynamic Hero Slider */
+        /* --- 3D PERSPECTIVE ENGINE --- */
+        .parallax-wrapper {
+            perspective: 1000px;
+        }
+
+        /* --- DYNAMIC HERO SLIDER (KEN BURNS EFFECT) --- */
         .hero-slider {
             position: absolute;
             inset: 0;
             z-index: -1;
+            overflow: hidden;
         }
 
         .slide {
             position: absolute;
             inset: 0;
             opacity: 0;
-            transition: opacity 1.5s ease-in-out;
+            transition: opacity 1.5s ease-in-out, transform 6s linear;
             background-size: cover;
             background-position: center;
+            transform: scale(1.1); /* Start slightly zoomed out */
         }
 
         .slide.active {
             opacity: 1;
+            transform: scale(1.25); /* Slow zoom in effect */
         }
 
         .slide-overlay {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
+            background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(5,5,5,1) 90%);
         }
 
-        /* 3D Glassmorphism Cards */
+        /* --- 3D GLASS CARDS --- */
         .card-3d {
             background: var(--glass);
-            backdrop-filter: blur(15px);
+            backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 30px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
             transform-style: preserve-3d;
         }
 
         .card-3d:hover {
-            transform: translateY(-15px) rotateX(5deg);
+            transform: translateY(-20px) rotateX(10deg) rotateY(5deg);
             border: 1px solid var(--gold);
-            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
         }
 
-        /* Gold Styling */
+        /* --- GOLD TEXT ANIMATION --- */
         .gold-text {
-            background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #AA771C);
+            background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-family: 'Syncopate', sans-serif;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            display: inline-block;
         }
 
         .btn-gold {
             background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728);
             color: #000;
             font-weight: 800;
-            transition: 0.4s;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: 0.5s;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
         }
 
         .btn-gold:hover {
-            transform: scale(1.05) translateY(-3px);
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6);
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.7);
         }
 
-        /* Animated Horizontal Gallery */
-        .gallery-wrap {
-            overflow: hidden;
-            padding: 40px 0;
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        }
-
+        /* --- INFINITE 3D GALLERY --- */
         .gallery-track {
             display: flex;
-            gap: 20px;
+            gap: 25px;
             width: max-content;
-            animation: scroll 60s linear infinite;
-        }
-
-        .gallery-track:hover {
-            animation-play-state: paused;
+            animation: scroll 50s linear infinite;
         }
 
         @keyframes scroll {
@@ -114,193 +118,205 @@
 
         .gallery-item {
             width: 350px;
-            height: 450px;
-            border-radius: 20px;
+            height: 480px;
+            border-radius: 25px;
             object-fit: cover;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: 0.4s;
+            filter: grayscale(40%);
+            transition: 0.5s;
+            border: 1px solid rgba(255,255,255,0.1);
         }
 
         .gallery-item:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05) rotateZ(2deg);
             border-color: var(--gold);
-            transform: scale(1.02);
         }
 
-        /* FAB Button */
-        .fab-call {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 100;
-            width: 65px;
-            height: 65px;
-            background: var(--gold);
+        /* --- MOUSE GLOW --- */
+        #cursor-blur {
+            height: 500px;
+            width: 500px;
+            background-color: rgba(212, 175, 55, 0.05);
             border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 24px;
-            color: #000;
-            box-shadow: 0 0 20px var(--gold);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
-            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+            position: fixed;
+            filter: blur(100px);
+            z-index: -1;
+            pointer-events: none;
+            transition: all 0.3s linear;
         }
     </style>
 </head>
-<body>
+<body class="parallax-wrapper">
 
-    <!-- Call Floating Button -->
-    <a href="tel:0911307025" class="fab-call">
+    <div id="cursor-blur"></div>
+
+    <!-- Floating UI: Call Button -->
+    <a href="tel:0911307025" class="fixed bottom-8 right-8 z-[100] w-16 h-16 bg-[#D4AF37] rounded-full flex items-center justify-center text-black text-2xl shadow-[0_0_20px_#D4AF37] animate-bounce hover:scale-110 transition">
         <i class="fas fa-phone"></i>
     </a>
 
-    <!-- Header -->
-    <nav class="fixed w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/10 px-6 py-4 flex justify-between items-center">
-        <div class="flex items-center gap-4">
-            <img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn0obfy7D62oMELYhk7CR-4-pYm3PVtfQ-ojhUK-9WAOVwlobZZ7HrFrzWrVFc5WAM9roOGsWGFmDNdz2XHxKad8YlKFlBZlmy6k_lgd4-_8RbjG81x1qIGIFm-vKJaSFcHh76uNUXQNDkzS=w386-h269-p-k-no" alt="Logo" class="h-10 rounded">
-            <span class="text-lg font-bold gold-text tracking-widest">jRj Bar & Hotel</span>
+    <!-- Header Navigation -->
+    <nav class="fixed w-full z-50 bg-black/50 backdrop-blur-2xl border-b border-white/5 px-8 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-5">
+            <img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn0obfy7D62oMELYhk7CR-4-pYm3PVtfQ-ojhUK-9WAOVwlobZZ7HrFrzWrVFc5WAM9roOGsWGFmDNdz2XHxKad8YlKFlBZlmy6k_lgd4-_8RbjG81x1qIGIFm-vKJaSFcHh76uNUXQNDkzS=w386-h269-p-k-no" alt="Logo" class="h-10 rounded-lg hover:rotate-6 transition">
+            <span class="text-xl font-bold gold-text tracking-widest uppercase">jRj Bar & Hotel</span>
         </div>
-        <div class="hidden md:flex gap-10 text-xs font-bold uppercase tracking-widest">
-            <a href="#home" class="hover:text-[#D4AF37] transition">Home</a>
-            <a href="#services" class="hover:text-[#D4AF37] transition">Services</a>
-            <a href="#gallery" class="hover:text-[#D4AF37] transition">Gallery</a>
-            <a href="#contact" class="hover:text-[#D4AF37] transition">Contact</a>
+        <div class="hidden lg:flex gap-12 text-[10px] font-black uppercase tracking-[0.3em]">
+            <a href="#home" class="hover:text-[#D4AF37] transition-all">Home</a>
+            <a href="#services" class="hover:text-[#D4AF37] transition-all">VIP Services</a>
+            <a href="#gallery" class="hover:text-[#D4AF37] transition-all">Gallery</a>
+            <a href="#contact" class="hover:text-[#D4AF37] transition-all">Contact</a>
         </div>
     </nav>
 
-    <!-- Hero Section with Dynamic Image Swap -->
-    <section id="home" class="relative h-screen flex items-center justify-center text-center px-6">
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
         <div class="hero-slider">
             <div class="slide active" style="background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAGddfjvl3eeJwQbiSXLtMVd4CAgtPkgqfOzhAeHn4DJQzjljB3QXW1NmKU2fmPF1iezPp1MREu3X-XJVchElhTelC65beJQd4DjxJ1QG1JW_iGlG4jsLJQQdatuDSbG-gDw=s680-w680-h510-rw')"></div>
             <div class="slide" style="background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAEFFW1-M963wRVlYHNAR7yb_gFMbqJ6D5RKj_dBzdkQ66KSUfEXUZF5HGFvrNR8mQO60Ax2KknokD_VEsA1qqTguYU2a3HJslw4JesPU9HYaC-d6cRB-q4V1AmcrGFn8votXQsi=s680-w680-h510-rw')"></div>
             <div class="slide-overlay"></div>
         </div>
 
-        <div class="relative z-10" data-aos="zoom-in" data-aos-duration="1500">
-            <h1 class="text-5xl md:text-8xl font-black mb-4"> <br>EXPERIENCE <br><span class="gold-text">jRj LUXURY</span></h1>
-            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
-                Premium Hotel Rooms • VIP Bar & Lounge • Gourmet Food • Secure 24/7 Parking
+        <div id="hero-content" class="relative z-10 text-center px-6 transition-transform duration-75">
+            <h1 class="text-6xl md:text-9xl font-black mb-4 leading-none" data-aos="zoom-out" data-aos-duration="2000">
+                <span class="text-white opacity-20 text-4xl block tracking-[0.5em] mb-4">ESTABLISHED LUXURY</span>
+                <span class="gold-text">jRj BAR & HOTEL</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-2xl max-w-3xl mx-auto mb-12 font-light tracking-wide uppercase" data-aos="fade-up" data-aos-delay="500">
+                Lounge • Rooms • Dining • Security
             </p>
-            <div class="flex flex-col md:flex-row gap-5 justify-center">
-                <a href="tel:0911307025" class="btn-gold px-12 py-5 rounded-full">Book Now</a>
-                <a href="#contact" class="bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-md px-12 py-5 rounded-full transition">Get Directions</a>
+            <div class="flex flex-col md:flex-row gap-8 justify-center items-center" data-aos="fade-up" data-aos-delay="800">
+                <a href="tel:0911307025" class="btn-gold px-14 py-6 rounded-full text-sm">Instant Booking</a>
+                <a href="#contact" class="px-14 py-6 rounded-full border border-white/20 backdrop-blur-lg hover:bg-white hover:text-black transition-all text-sm font-bold">Discover More</a>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="py-24 container mx-auto px-6">
-        <div class="card-3d p-12 text-center" data-aos="fade-up">
-            <h2 class="text-4xl font-bold mb-6 gold-text tracking-tighter">About jRj Bar & Hotel</h2>
-            <p class="text-gray-300 text-lg leading-relaxed max-w-4xl mx-auto">
-                We provide a unique blend of high-quality accommodation and vibrant nightlife. 
-                Whether you're looking for a quiet, comfortable stay in our hotel rooms or a VIP 
-                night at our bar, jRj is your destination. Located with large, secure parking 
-                and world-class guest reception.
-            </p>
+    <!-- Premium Services Section -->
+    <section id="services" class="py-32 container mx-auto px-10">
+        <div class="text-center mb-20" data-aos="fade-down">
+            <h2 class="text-5xl font-black gold-text mb-4">VIP SERVICES</h2>
+            <div class="w-24 h-1 bg-gold mx-auto"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+            <!-- Service 1 -->
+            <div class="card-3d p-8 text-center group" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gold/20 transition">
+                    <i class="fas fa-bed text-3xl text-gold"></i>
+                </div>
+                <h3 class="text-xl font-black mb-3">Hotel Rooms</h3>
+                <p class="text-gray-500 text-sm font-medium">Exquisite luxury suites for the modern traveler.</p>
+            </div>
+            <!-- Service 2 -->
+            <div class="card-3d p-8 text-center group" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gold/20 transition">
+                    <i class="fas fa-utensils text-3xl text-gold"></i>
+                </div>
+                <h3 class="text-xl font-black mb-3">Gourmet Dining</h3>
+                <p class="text-gray-500 text-sm font-medium">Chef-crafted local and international dishes.</p>
+            </div>
+            <!-- Service 3 -->
+            <div class="card-3d p-8 text-center group" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gold/20 transition">
+                    <i class="fas fa-cocktail text-3xl text-gold"></i>
+                </div>
+                <h3 class="text-xl font-black mb-3">Premium Bar</h3>
+                <p class="text-gray-500 text-sm font-medium">Curated drinks in a VIP lounge setting.</p>
+            </div>
+            <!-- Service 4 -->
+            <div class="card-3d p-8 text-center group" data-aos="fade-up" data-aos-delay="400">
+                <div class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gold/20 transition">
+                    <i class="fas fa-shield-alt text-3xl text-gold"></i>
+                </div>
+                <h3 class="text-xl font-black mb-3">Secure Parking</h3>
+                <p class="text-gray-500 text-sm font-medium">Spacious area with 24/7 guarded security.</p>
+            </div>
+            <!-- Service 5 -->
+            <div class="card-3d p-8 text-center group" data-aos="fade-up" data-aos-delay="500">
+                <div class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gold/20 transition">
+                    <i class="fas fa-concierge-bell text-3xl text-gold"></i>
+                </div>
+                <h3 class="text-xl font-black mb-3">VIP Reception</h3>
+                <p class="text-gray-500 text-sm font-medium">Personalized 5-star guest services.</p>
+            </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-24 container mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            <div class="card-3d p-6 text-center" data-aos="fade-up" data-aos-delay="100">
-                <i class="fas fa-bed text-4xl mb-4 text-[#D4AF37]"></i>
-                <h3 class="text-xl font-bold mb-2">Hotel Rooms</h3>
-                <p class="text-gray-400 text-sm">Luxury suites with premium comfort.</p>
-            </div>
-            <div class="card-3d p-6 text-center" data-aos="fade-up" data-aos-delay="200">
-                <i class="fas fa-utensils text-4xl mb-4 text-[#D4AF37]"></i>
-                <h3 class="text-xl font-bold mb-2">Food Service</h3>
-                <p class="text-gray-400 text-sm">Delicious local and international cuisine.</p>
-            </div>
-            <div class="card-3d p-6 text-center" data-aos="fade-up" data-aos-delay="300">
-                <i class="fas fa-cocktail text-4xl mb-4 text-[#D4AF37]"></i>
-                <h3 class="text-xl font-bold mb-2">Drinks & Bar</h3>
-                <p class="text-gray-400 text-sm">VIP lounge and premium beverages.</p>
-            </div>
-            <div class="card-3d p-6 text-center" data-aos="fade-up" data-aos-delay="400">
-                <i class="fas fa-user-tie text-4xl mb-4 text-[#D4AF37]"></i>
-                <h3 class="text-xl font-bold mb-2">Reception</h3>
-                <p class="text-gray-400 text-sm">24/7 Professional reception desk.</p>
-            </div>
-            <div class="card-3d p-6 text-center" data-aos="fade-up" data-aos-delay="500">
-                <i class="fas fa-parking text-4xl mb-4 text-[#D4AF37]"></i>
-                <h3 class="text-xl font-bold mb-2">Large Parking</h3>
-                <p class="text-gray-400 text-sm">Spacious and secure parking area.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Animated Gallery -->
-    <section id="gallery" class="py-24 bg-zinc-950">
-        <h2 class="text-5xl font-black text-center mb-16 gold-text">OUR GALLERY</h2>
-        <div class="gallery-wrap">
+    <!-- Cinematic 3D Gallery -->
+    <section id="gallery" class="py-24 bg-black">
+        <h2 class="text-4xl font-black text-center mb-16 tracking-widest gold-text uppercase">The jRj Experience</h2>
+        <div class="overflow-hidden py-10 relative">
             <div class="gallery-track">
-                <!-- Group 1 -->
                 <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFp6rn-q-tASoTgZyOry8dlsrfmmFH6TyETFtUYA_1D0m2yV4AWnBfBU5jQY18DfztZ-CTFurn5SsDouGcKmr6qyWk88qOqwHxroJ55g-ptuwpS871PvTZwAndSEFdnXJmr0T0=s680-w680-h510-rw" class="gallery-item">
                 <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE-Lx9GrNXZ-_zUybI6VSWM_oPehp-m3mheq7dGwhP9lza52ICeYSWzoeDXW60CYp54WnvWhQr898aIiCqGx8mcx8fOEdDtCb19NzP8aAJQZBdd0Y65ZbjG2OzdNdo9tDfYqs=s680-w680-h510-rw" class="gallery-item">
                 <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTAwHR41hA2kT5Vync-CNLEnfv6JjJop_Q4SC5vl5_KcKgulJmFIc-Nr78cU2TCuX-VOeheDkFkVUGEBm0z9_cfGypOe3NRzFpC5Ck_kVegyK7txMP7IQOKAMBLO-IJWvcVhYO=s680-w680-h510-rw" class="gallery-item">
                 <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFisw6RBODMrxoT-4LucVbG_l8DNs1h6orLeIGMIsxmP_ury8H3md3GPGssBrAifN4nBhCfbiqGrYFt6BhWiESts48lNkH2sIBud6I8TfC1mNDor1vBJ2BKblj5G_wc5Tr0cMTSRg=w400-h300-k-no" class="gallery-item">
-                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFa75Ph8Czm6nNwd6MNSF6RwHGXIfpaMNwBbJhkKLroLRYxMm9aT7B3tSt0FERxBYjqJLB1JSDtF6E4oSHOet5S6XqC8ZBSEGVyM__hc_0ilNQYqUYGP_cq4zryA57uUFq5Yy3cmg=w400-h300-k-no" class="gallery-item">
-                
-                <!-- Group 2 (Clones for Seamless Loop) -->
+                <!-- Clones -->
                 <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFp6rn-q-tASoTgZyOry8dlsrfmmFH6TyETFtUYA_1D0m2yV4AWnBfBU5jQY18DfztZ-CTFurn5SsDouGcKmr6qyWk88qOqwHxroJ55g-ptuwpS871PvTZwAndSEFdnXJmr0T0=s680-w680-h510-rw" class="gallery-item">
                 <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE-Lx9GrNXZ-_zUybI6VSWM_oPehp-m3mheq7dGwhP9lza52ICeYSWzoeDXW60CYp54WnvWhQr898aIiCqGx8mcx8fOEdDtCb19NzP8aAJQZBdd0Y65ZbjG2OzdNdo9tDfYqs=s680-w680-h510-rw" class="gallery-item">
-                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTAwHR41hA2kT5Vync-CNLEnfv6JjJop_Q4SC5vl5_KcKgulJmFIc-Nr78cU2TCuX-VOeheDkFkVUGEBm0z9_cfGypOe3NRzFpC5Ck_kVegyK7txMP7IQOKAMBLO-IJWvcVhYO=s680-w680-h510-rw" class="gallery-item">
-                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFisw6RBODMrxoT-4LucVbG_l8DNs1h6orLeIGMIsxmP_ury8H3md3GPGssBrAifN4nBhCfbiqGrYFt6BhWiESts48lNkH2sIBud6I8TfC1mNDor1vBJ2BKblj5G_wc5Tr0cMTSRg=w400-h300-k-no" class="gallery-item">
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 container mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-                <h2 class="text-5xl font-black mb-8 gold-text uppercase">Get in Touch</h2>
-                <p class="text-gray-400 mb-8">Reach out for bookings or VIP lounge reservations.</p>
-                <div class="space-y-6">
-                    <div class="flex items-center gap-5">
-                        <div class="w-12 h-12 card-3d flex items-center justify-center text-xl text-[#D4AF37]"><i class="fas fa-phone"></i></div>
-                        <span class="text-xl font-bold">0911307025</span>
+    <!-- Luxury Contact Section -->
+    <section id="contact" class="py-32 container mx-auto px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div data-aos="fade-right">
+                <h2 class="text-6xl font-black gold-text mb-8 tracking-tighter">RESERVATIONS</h2>
+                <div class="space-y-10">
+                    <div class="flex items-center gap-8 group">
+                        <div class="w-16 h-16 card-3d flex items-center justify-center text-2xl text-gold group-hover:scale-110 transition"><i class="fas fa-phone"></i></div>
+                        <div><p class="text-xs text-gray-500 uppercase tracking-widest">Call Center</p><p class="text-2xl font-bold">0911307025</p></div>
                     </div>
-                    <div class="flex items-center gap-5">
-                        <a href="https://maps.app.goo.gl/H65PQbzLBtwvnbfQA" target="_blank" class="w-12 h-12 card-3d flex items-center justify-center text-xl text-[#D4AF37] hover:bg-gold transition"><i class="fas fa-map-marker-alt"></i></a>
-                        <span class="text-xl font-bold">Addis Ababa, Ethiopia</span>
+                    <div class="flex items-center gap-8 group">
+                        <a href="https://maps.app.goo.gl/H65PQbzLBtwvnbfQA" target="_blank" class="w-16 h-16 card-3d flex items-center justify-center text-2xl text-gold group-hover:scale-110 transition"><i class="fas fa-map-marker-alt"></i></a>
+                        <div><p class="text-xs text-gray-500 uppercase tracking-widest">Our Location</p><p class="text-2xl font-bold text-white/80">Addis Ababa, Ethiopia</p></div>
                     </div>
-                    <div class="flex gap-4 pt-4">
-                        <a href="https://share.google/IaUgErWfZ1ySfR4o5" class="btn-gold px-6 py-3 rounded-xl flex items-center gap-2"><i class="fab fa-facebook"></i> Facebook</a>
-                        <a href="https://www.instagram.com/explore/locations/369802303480063/jrj-hotel-restaurant/" class="btn-gold px-6 py-3 rounded-xl flex items-center gap-2"><i class="fab fa-instagram"></i> Instagram</a>
+                    <div class="flex gap-6 pt-6">
+                        <a href="https://share.google/IaUgErWfZ1ySfR4o5" class="btn-gold px-8 py-4 rounded-xl flex items-center gap-3"><i class="fab fa-facebook"></i> Social Hub</a>
+                        <a href="https://www.instagram.com/explore/locations/369802303480063/jrj-hotel-restaurant/" class="bg-white/5 border border-white/10 px-8 py-4 rounded-xl flex items-center gap-3 hover:bg-white hover:text-black transition font-bold"><i class="fab fa-instagram"></i> Follow</a>
                     </div>
                 </div>
             </div>
-            <div class="card-3d p-10">
-                <form class="space-y-5">
-                    <input type="text" placeholder="Your Name" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#D4AF37]">
-                    <input type="tel" placeholder="Phone Number" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#D4AF37]">
-                    <textarea placeholder="How can we help you?" rows="4" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-[#D4AF37]"></textarea>
-                    <button class="btn-gold w-full py-4 rounded-xl">Send Message</button>
+            
+            <div class="card-3d p-12 relative overflow-hidden" data-aos="fade-left">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-gold/10 blur-[60px]"></div>
+                <form class="space-y-6 relative z-10">
+                    <input type="text" placeholder="Full Name" class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 outline-none focus:border-gold transition">
+                    <input type="tel" placeholder="Mobile Number" class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 outline-none focus:border-gold transition">
+                    <textarea placeholder="Your Luxury Requirements" rows="4" class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 outline-none focus:border-gold transition"></textarea>
+                    <button class="btn-gold w-full py-5 rounded-2xl text-lg font-black tracking-widest">Send Inquiry</button>
                 </form>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 border-t border-white/10 text-center opacity-70">
-        <img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn0obfy7D62oMELYhk7CR-4-pYm3PVtfQ-ojhUK-9WAOVwlobZZ7HrFrzWrVFc5WAM9roOGsWGFmDNdz2XHxKad8YlKFlBZlmy6k_lgd4-_8RbjG81x1qIGIFm-vKJaSFcHh76uNUXQNDkzS=w386-h269-p-k-no" alt="Logo" class="h-12 mx-auto mb-4 rounded">
-        <p class="text-sm font-light">© 2024 jRj Bar and Hotel. All Rights Reserved. created by hamza.M</p>
+    <footer class="py-16 bg-black/90 border-t border-white/5 text-center">
+        <img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn0obfy7D62oMELYhk7CR-4-pYm3PVtfQ-ojhUK-9WAOVwlobZZ7HrFrzWrVFc5WAM9roOGsWGFmDNdz2XHxKad8YlKFlBZlmy6k_lgd4-_8RbjG81x1qIGIFm-vKJaSFcHh76uNUXQNDkzS=w386-h269-p-k-no" alt="Logo" class="h-16 mx-auto mb-8 rounded-xl ring-2 ring-gold/20">
+        <p class="text-gray-500 font-medium tracking-widest uppercase text-xs mb-4">© 2024 jRj Bar and Hotel. All Rights Reserved.</p>
+        <p class="text-[10px] text-gray-700 tracking-[0.4em]">DESIGNED BY HAMZA.M</p>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init();
 
-        // Hero Image Slider Logic
+        // --- 3D HERO MOUSE PARALLAX ---
+        const heroContent = document.getElementById('hero-content');
+        window.addEventListener('mousemove', (e) => {
+            let x = (window.innerWidth / 2 - e.pageX) / 40;
+            let y = (window.innerHeight / 2 - e.pageY) / 40;
+            heroContent.style.transform = `rotateX(${-y}deg) rotateY(${-x}deg)`;
+            
+            // Cursor Glow Movement
+            const cursor = document.getElementById('cursor-blur');
+            cursor.style.left = e.clientX - 250 + 'px';
+            cursor.style.top = e.clientY - 250 + 'px';
+        });
+
+        // --- DYNAMIC SLIDER LOGIC ---
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
         
@@ -310,7 +326,7 @@
             slides[currentSlide].classList.add('active');
         }
 
-        setInterval(nextSlide, 5000); // Change image every 5 seconds
+        setInterval(nextSlide, 6000); // 6 Seconds per slide for Ken Burns feel
     </script>
 </body>
 </html>
